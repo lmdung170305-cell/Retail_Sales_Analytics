@@ -1,55 +1,255 @@
+
 # Retail Sales Analytics
 
-An end-to-end data analytics portfolio project that uses **SQL Server, Python, and Power BI** to answer eight retail business questions. It covers **12,575 distinct transactions** from January 1, 2022 through January 18, 2025 and delivers a three-page interactive dashboard.
+An end-to-end data analytics portfolio project using **SQL Server, Python, and Power BI** to investigate retail sales performance, identify revenue drivers, evaluate customer purchasing behavior, and deliver actionable business recommendations.
 
-[SQL Server analysis](src/analysis/Retail_Sales_Analysis.sql) · [Management summary](reports/management_summary.md) · [Power BI project](powerbi/RetailSales.pbip) · [Portfolio walkthrough](reports/portfolio.md)
+The project covers **12,575 distinct transactions** from January 1, 2022, to January 18, 2025, addressing eight business questions and delivering a three-page interactive Power BI dashboard.
 
-## Dashboard
+[SQL Analysis](Retail_Sales_Analysis.sql) | [Power BI Dashboard](RetailSales.pbix) | [Business Analysis Report](Retail_Sales_Analysis.pdf)
 
-![Power BI Sales Overview showing KPI cards, monthly revenue, and a category contribution waterfall](assets/dashboard_previews/sales-overview.png)
+## 1. Project Objectives
 
-| Page | What you can explore |
+- Analyze revenue trends and identify significant monthly fluctuations.
+- Determine whether revenue changes are driven by transaction volume or average order value (AOV).
+- Evaluate product category and item-level sales performance.
+- Compare online and in-store sales performance.
+- Investigate customer purchasing frequency and spending behavior.
+- Examine purchasing patterns across recorded discount statuses.
+- Translate analytical findings into actionable business recommendations.
+
+## 2. Tools and Technologies
+
+| Tool | Purpose |
 | --- | --- |
-| Sales Overview | Recorded revenue, distinct transactions, average order value (AOV), spend completeness, monthly trends, and category contributions. |
-| [Categories and Items](assets/dashboard_previews/categories-and-items.png) | Drill through from a selected month, rank category changes, and compare item-level revenue and units. |
-| [Sales Channels and Customers](assets/dashboard_previews/sales-channels-and-customers.png) | Switch the channel matrix between revenue, transactions, and AOV. Explore purchase frequency and AOV in the customer scatter plot and review the discount-status mix. |
+| Python | Data preparation, quality assessment, and dimensional modeling |
+| SQL Server | Business analysis, data aggregation, ranking, and analytical decomposition |
+| Power BI | Data modeling, DAX measures, interactive dashboards, and visualization |
+| GitHub | Project documentation and portfolio presentation |
 
-## Business findings
+## 3. Dataset Overview
 
-- **More transactions with recorded spend explained most of December's growth.** Recorded revenue rose 4,390.50 (+9.96%) from November to December 2024. The count component accounted for 3,356.49 of the increase. Milk Products contributed the largest category gain (+2,792.00). [Monthly and category analysis](reports/management_summary.md)
-- **The matched January window moved in the opposite direction.** Revenue fell 961.00 (−3.63%) for January 1–18, 2025 versus December 1–18, 2024. Spend-bearing transactions rose from 197 to 202, while AOV fell from 134.57 to 126.48. [Matched-period evidence](analysis/results/analytical/q1.json)
-- **Transaction frequency contributed more than AOV for the top three spenders.** The leading customer, `CUST_24`, recorded 68,452.00 across 543 transactions, including 519 with recorded spend. The customer ranked first by recorded revenue and ninth by AOV. [Customer rankings and decomposition](analysis/results/analytical/q7.json)
-- **Discount reporting has a data coverage gap.** Discount status was Unknown for 4,199 transactions (33.39%). Differences in units and AOV are descriptive comparisons by category and channel. Evaluating promotion effectiveness would require information on discount assignment and amounts. [Discount analysis and recommended actions](reports/insights.md)
+| Metric | Value |
+| --- | ---: |
+| Analysis Period | Jan 2022 – Jan 2025 |
+| Distinct Transactions | 12,575 |
+| Transactions with Recorded Spend | 11,971 |
+| Total Recorded Revenue | 1,552,071.00 |
+| Average Order Value (AOV) | 129.65 |
+| Business Questions | 8 |
+| Interactive Dashboard Pages | 3 |
 
-Total recorded revenue was **1,552,071.00** in the source's unspecified units. AOV was **129.65**, based on the **11,971** transactions with recorded spend. A recorded zero counts toward AOV, while missing spend does not. January 2025 is a partial month. [KPI definitions](docs/kpis.md) · [Independent baseline checks](tests/analysis/verification.json)
+**Data considerations:**
 
-## SQL Server analysis
+- Revenue is presented in the source dataset's unspecified monetary units.
+- AOV is calculated using transactions with recorded spend.
+- Recorded zero values are included in AOV calculations, while missing spend values are excluded.
+- January 2025 represents a partial month and is evaluated using comparable calendar-day windows where appropriate.
 
-The [portfolio SQL script](src/analysis/Retail_Sales_Analysis.sql) contains eight independently executable T-SQL blocks. Each begins with the original business question in English.
+## 4. Power BI Dashboard
 
-| Question | Analysis |
+The interactive dashboard consists of three pages designed to support revenue monitoring, product performance analysis, and customer and sales channel evaluation.
+
+### 4.1. Sales Overview
+
+<p align="center">
+  <img src="dashboard_previews/sales-overview.png" alt="Retail Sales Overview Dashboard" width="750">
+</p>
+
+The Sales Overview page provides a high-level view of overall business performance, including:
+
+- Total recorded revenue, distinct transactions, and average order value.
+- Monthly revenue trends and performance fluctuations.
+- Transaction spend completeness.
+- Revenue contributions across product categories.
+- Category-level contributions to revenue changes.
+
+### 4.2. Categories and Items
+
+<p align="center">
+  <img src="dashboard_previews/categories-and-items.png" alt="Categories and Items Dashboard" width="750">
+</p>
+
+This page supports detailed product performance analysis through:
+
+- Category-level revenue comparisons.
+- Category contributions to monthly revenue movements.
+- Item-level revenue and units sold.
+- Product performance rankings.
+- Drill-through analysis from selected months.
+
+### 4.3. Sales Channels and Customers
+
+<p align="center">
+  <img src="dashboard_previews/sales-channels-and-customers.png" alt="Sales Channels and Customers Dashboard" width="750">
+</p>
+
+This page focuses on sales channels and customer purchasing behavior, including:
+
+- Online versus in-store sales performance.
+- Dynamic comparisons of revenue, transaction counts, and AOV.
+- Customer purchase frequency and spending behavior.
+- Customer-level performance comparisons.
+- Recorded discount status distribution.
+
+<details>
+<summary><b>Additional Dashboard Previews — January Analysis</b></summary>
+
+### Sales Overview — January 2025
+
+<p align="center">
+  <img src="dashboard_previews/sales-overview-january.png" alt="January 2025 Sales Overview" width="750">
+</p>
+
+### Categories and Items — January 2025
+
+<p align="center">
+  <img src="dashboard_previews/categories-and-items-january.png" alt="January 2025 Categories and Items Analysis" width="750">
+</p>
+
+</details>
+
+The complete interactive dashboard is available in the [Power BI file](RetailSales.pbix).
+
+## 5. SQL Business Analysis
+
+The [SQL analysis script](Retail_Sales_Analysis.sql) contains eight independently executable T-SQL query blocks, each addressing a specific business question.
+
+| Question | Analytical Focus |
 | --- | --- |
-| Q1 | Largest monthly revenue movements and the contribution of transaction frequency and AOV |
-| Q2 | Category contributions and movements against the overall trend |
-| Q3 | Item and channel drivers within the leading category, including top-three concentration |
-| Q4 | AOV changes attributable to units per transaction and weighted unit price, using complete cases |
-| Q5 | Online versus in-store revenue, transaction counts, and AOV overall and by category |
-| Q6 | Gaps between item rankings by units and revenue within each category |
-| Q7 | Customer rankings and the contribution of purchase frequency versus spend per visit |
-| Q8 | Quantity and AOV comparisons by recorded discount status within category and channel |
+| Q1 | Identify the largest monthly revenue movements and determine the contributions of transaction volume and AOV. |
+| Q2 | Evaluate category contributions to revenue changes and identify categories moving against the overall trend. |
+| Q3 | Identify item-level and sales channel drivers within the leading category, including top-three concentration. |
+| Q4 | Decompose AOV changes into units per transaction and weighted unit price using complete cases. |
+| Q5 | Compare online and in-store revenue, transaction counts, and AOV overall and by category. |
+| Q6 | Identify differences between item rankings based on units sold and revenue within each category. |
+| Q7 | Rank customers and determine the contributions of purchase frequency and spending per visit. |
+| Q8 | Compare quantity and AOV across recorded discount statuses within product categories and sales channels. |
 
-Each block was tested in a fresh SQL Server Express session. All **11,407** compared business values matched the original SQL implementation exactly, including ranks, `NULL`s, and decomposition results. The [analytical evidence index](analysis/results/analytical/evidence-crosswalk.md) describes the method and links to the saved results for all eight questions.
+### SQL Techniques
 
-## Run locally
+- Common Table Expressions (CTEs)
+- Window functions
+- Conditional aggregation
+- Ranking and partitioning
+- Period-over-period comparisons
+- Revenue and AOV decomposition
+- Matched-period analysis
+- NULL-aware calculations
 
-1. **Prepare the data.** With an authorized copy of the original `clean_dataset.csv` in the project root, run `python -B src/modeling/build_model.py` to produce the modeled CSVs in `data/processed/`. The builder checks the source hash. [Data model](docs/model.md) · [Reproduction guide](docs/reproduction.md)
-2. **Run the SQL in SSMS.** Import `fact_sales.csv`, `dim_product.csv`, and `dim_date.csv` into one SQL Server database as `dbo.fact_sales`, `dbo.dim_product`, and `dbo.dim_date`. Keep the original headers and import blank amounts and quantities as SQL `NULL`. Open the portfolio script, select any complete question block, and execute it. [Expected input types](src/analysis/Retail_Sales_Analysis.sql)
-3. **Open the report in Power BI Desktop.** Keep the report and semantic model folders next to `RetailSales.pbip`. Set the Power Query parameter `RetailDataRoot` to the absolute path of your `data/processed/` directory, then apply changes and refresh. Power BI uses the modeled CSVs as its import source. [Power BI setup](docs/reproduction.md#power-bi-desktop) · [Desktop validation](docs/powerbi_validation.md)
+### Analytical Validation
 
-The [repository's ignore rules](.gitignore) exclude the source and processed CSVs, local Power BI caches, and PBIX exports by default. The screenshots, SQL, and written findings can be reviewed without the CSVs. Anyone who wants to refresh the report or reproduce results needs an authorized copy of the data.
+Each query block was tested independently in SQL Server Express.
 
-## More project material
+All **11,407 compared business values** matched the original SQL implementation exactly, including rankings, NULL values, and decomposition results.
 
-- [Detailed insights and prioritized recommendations](reports/insights.md)
-- [Data quality assessment](docs/data_quality.md) and [dimensional model](docs/model.md)
-- [Project deliverables and verification evidence](docs/deliverables.md)
+## 6. Key Business Findings
+
+### Revenue Growth Was Primarily Volume-Driven
+
+Recorded revenue increased by **4,390.50 (+9.96%)** from November to December 2024.
+
+The transaction count component contributed **3,356.49** to the overall increase, indicating that growth was primarily driven by a higher number of transactions with recorded spend.
+
+Milk Products generated the largest category-level revenue increase, contributing **2,792.00**.
+
+### January Performance Revealed Declining Average Order Value
+
+During the matched January 1–18, 2025 period, recorded revenue decreased by **961.00 (−3.63%)** compared with December 1–18, 2024.
+
+Although transactions with recorded spend increased from **197 to 202**, AOV declined from **134.57 to 126.48**.
+
+This indicates that the decline in transaction value outweighed the increase in transaction volume.
+
+### Purchase Frequency Was a Key Driver of Customer Revenue
+
+Purchase frequency contributed more than AOV to the revenue performance of the three highest-spending customers.
+
+The leading customer, **CUST_24**, generated **68,452.00** in recorded revenue across 543 transactions, including 519 transactions with recorded spend.
+
+The customer ranked first by recorded revenue but ninth by AOV, highlighting the importance of repeat purchasing behavior.
+
+### Discount Reporting Revealed a Data Coverage Gap
+
+Discount status was classified as Unknown for **4,199 transactions (33.39%)**.
+
+This limitation reduces confidence in evaluating promotional effectiveness. Observed differences in purchasing behavior should therefore be interpreted as descriptive comparisons rather than causal evidence.
+
+Additional information about discount assignment and discount amounts would be necessary to assess promotion effectiveness reliably.
+
+## 7. Business Recommendations
+
+| Business Area | Recommended Action |
+| --- | --- |
+| Revenue Performance | Monitor transaction volume and AOV separately to identify the underlying drivers of revenue changes. |
+| Product Strategy | Prioritize investigation of high-contribution categories and items while monitoring underperforming products. |
+| Customer Retention | Develop and test retention initiatives focused on repeat purchasing behavior and high-value customers. |
+| Sales Channels | Evaluate channel-specific performance to identify opportunities for improving customer experience and sales efficiency. |
+| Promotion Management | Improve discount data completeness before drawing conclusions about promotional effectiveness. |
+| Performance Monitoring | Use matched-period comparisons when evaluating incomplete months to avoid misleading conclusions. |
+
+Further analysis, supporting evidence, and business recommendations are presented in the [Business Analysis Report](Retail_Sales_Analysis.pdf).
+
+## 8. Repository Structure
+
+```text
+Retail_Sales_Analytics/
+│
+├── README.md
+├── Retail_Sales_Analysis.sql
+├── Retail_Sales_Analysis.pdf
+├── RetailSales.pbix
+│
+└── dashboard_previews/
+    ├── sales-overview.png
+    ├── categories-and-items.png
+    ├── sales-channels-and-customers.png
+    ├── sales-overview-january.png
+    └── categories-and-items-january.png
+```
+
+## 9. How to Explore the Project
+
+### Power BI Dashboard
+
+1. Download the [RetailSales.pbix](RetailSales.pbix) file.
+2. Open it using Microsoft Power BI Desktop.
+3. Explore the dashboard pages, filters, and interactive visualizations.
+
+Refreshing the report requires access to the original modeled data and may require updating the local data source paths.
+
+### SQL Analysis
+
+1. Download the [Retail_Sales_Analysis.sql](Retail_Sales_Analysis.sql) file.
+2. Open it in SQL Server Management Studio (SSMS).
+3. Review the eight business questions and their corresponding SQL queries.
+
+To reproduce the analytical results, the following modeled tables must be available in the SQL Server database:
+
+- `dbo.fact_sales`
+- `dbo.dim_product`
+- `dbo.dim_date`
+
+Each complete question block can be executed independently once the required data has been prepared and imported.
+
+### Business Analysis Report
+
+Download the [Retail_Sales_Analysis.pdf](Retail_Sales_Analysis.pdf) file to review the project's analytical findings and business recommendations.
+
+**Note:** The original dataset, processed datasets, and intermediate development files are not included in this repository. This repository is intended primarily to showcase the analytical methodology, SQL implementation, dashboard, and business findings.
+
+## 10. Skills Demonstrated
+
+- Data Cleaning and Quality Assessment
+- Dimensional Data Modeling
+- Advanced SQL and Business Analysis
+- Exploratory Data Analysis
+- KPI Development
+- Revenue Driver Decomposition
+- Product and Customer Analytics
+- Power BI and DAX
+- Dashboard Design and Data Storytelling
+- Business Insight Communication
+
+---
+
+This project demonstrates an end-to-end approach to retail data analytics, combining data preparation, analytical rigor, interactive visualization, and business-oriented decision support.
