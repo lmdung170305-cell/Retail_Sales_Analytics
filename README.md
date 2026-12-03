@@ -191,20 +191,18 @@ Further analysis, supporting evidence, and business recommendations are presente
 
 ## 8. Repository Structure
 
-```text
+```
 Retail_Sales_Analytics/
-│
-├── README.md
-├── Retail_Sales_Analysis.sql
-├── Retail_Sales_Analysis.pdf
-├── RetailSales.pbix
-│
-└── dashboard_previews/
-    ├── sales-overview.png
-    ├── categories-and-items.png
-    ├── sales-channels-and-customers.png
-    ├── sales-overview-january.png
-    └── categories-and-items-january.png
+├── dashboard_previews/                          # Dashboard screenshots used in this README
+│   ├── sales-overview.png                       # Overall sales performance view
+│   ├── categories-and-items.png                 # Product category & item breakdown
+│   ├── sales-channels-and-customers.png         # Sales channel & customer analysis
+│   ├── sales-overview-january.png               # Sales overview (filtered for January)
+│   └── categories-and-items-january.png         # Category & item view (filtered for January)
+├── README.md                                    # Project documentation and key insights
+├── RetailSales.pbix                             # Interactive Power BI report
+├── Retail_Sales_Analysis.pdf                    # Executive summary & presentation report
+└── Retail_Sales_Analysis.sql
 ```
 
 ## 9. How to Explore the Project
