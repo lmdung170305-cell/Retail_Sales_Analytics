@@ -191,8 +191,15 @@ Further analysis, supporting evidence, and business recommendations are presente
 
 ## 8. Repository Structure
 
-```
+```text
 Retail_Sales_Analytics/
+├── Data/                                        # Raw and dimensional modeling CSV files
+│   ├── Retail_Sales.csv                         # Cleaned/integrated sales dataset
+│   ├── dim_channel.csv                          # Sales channel dimension table
+│   ├── dim_customer.csv                         # Customer dimension table
+│   ├── dim_date.csv                             # Date dimension table
+│   ├── dim_product.csv                          # Product dimension table
+│   └── fact_sales.csv                           # Sales transaction fact table
 ├── dashboard_previews/                          # Dashboard screenshots used in this README
 │   ├── sales-overview.png                       # Overall sales performance view
 │   ├── categories-and-items.png                 # Product category & item breakdown
@@ -200,9 +207,10 @@ Retail_Sales_Analytics/
 │   ├── sales-overview-january.png               # Sales overview (filtered for January)
 │   └── categories-and-items-january.png         # Category & item view (filtered for January)
 ├── README.md                                    # Project documentation and key insights
+├── Retail Sales.csv                             # Original raw sales dataset
 ├── RetailSales.pbix                             # Interactive Power BI report
 ├── Retail_Sales_Analysis.pdf                    # Executive summary & presentation report
-└── Retail_Sales_Analysis.sql
+└── Retail_Sales_Analysis.sql                    # SQL queries for data exploration & KPIs
 ```
 
 ## 9. How to Explore the Project
